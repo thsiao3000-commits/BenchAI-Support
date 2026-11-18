@@ -1,10 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-11",
+  "updated_at": "2026-11-18",
   "models": {
-    "gpt-6-astra": { "name": "GPT-6 Astra", "vendor": "openai", "input": 10.00, "output": 50.00, "long_context": { "threshold": 272000, "input": 20.00, "output": 75.00 } },
+    "gpt-6.2-astra": { "name": "GPT-6.2 Astra", "vendor": "openai", "input": 8.00, "output": 40.00, "long_context": { "threshold": 272000, "input": 16.00, "output": 60.00 } },
+    "gpt-6-astra": { "name": "GPT-6 Astra", "vendor": "openai", "legacy": true, "note": "2026-11-18 由 GPT-6.2 Astra 取代", "input": 10.00, "output": 50.00, "long_context": { "threshold": 272000, "input": 20.00, "output": 75.00 } },
     "gpt-6-sol": { "name": "GPT-6 Sol", "vendor": "openai", "legacy": true, "note": "2026-09-30 由 GPT-6.1 Sol 取代", "input": 2.00, "output": 10.00, "long_context": { "threshold": 272000, "input": 4.00, "output": 15.00 } },
-    "gpt-6.1-sol": { "name": "GPT-6.1 Sol", "vendor": "openai", "input": 2.00, "output": 10.00, "long_context": { "threshold": 272000, "input": 4.00, "output": 15.00 } },
+    "gpt-6.2-sol": { "name": "GPT-6.2 Sol", "vendor": "openai", "input": 2.00, "output": 10.00, "long_context": { "threshold": 272000, "input": 4.00, "output": 15.00 } },
+    "gpt-6.1-sol": { "name": "GPT-6.1 Sol", "vendor": "openai", "legacy": true, "note": "2026-11-18 由 GPT-6.2 Sol 取代", "input": 2.00, "output": 10.00, "long_context": { "threshold": 272000, "input": 4.00, "output": 15.00 } },
     "gpt-6.1-terra": { "name": "GPT-6.1 Terra", "vendor": "openai", "input": 1.00, "output": 5.00, "long_context": { "threshold": 272000, "input": 2.00, "output": 7.50 } },
     "gpt-5.6-terra": { "name": "GPT-5.6 Terra", "vendor": "openai", "legacy": true, "note": "2026-10-28 由 GPT-6.1 Terra 取代", "input": 2.00, "output": 12.00, "long_context": { "threshold": 272000, "input": 4.00, "output": 18.00 } },
     "gpt-6-luna": { "name": "GPT-6 Luna", "vendor": "openai", "input": 0.10, "output": 0.50, "long_context": { "threshold": 272000, "input": 0.20, "output": 0.75 } },
@@ -17,6 +19,7 @@
     "claude-haiku-4-5": { "name": "Claude Haiku 4.5", "vendor": "anthropic", "legacy": true, "note": "2026-10-09 由 Claude Haiku 5.5 取代", "input": 1.00, "output": 5.00 },
     "gemini-4-carbon": { "name": "Gemini 4 Carbon", "vendor": "google", "input": 4.00, "output": 20.00, "promo": { "input": 2.00, "output": 10.00, "until": "2026-11-30" } },
     "gemini-4-argon": { "name": "Gemini 4 Argon", "vendor": "google", "input": 4.00, "output": 20.00, "promo": { "input": 2.00, "output": 10.00, "until": "2026-11-30" } },
+    "gemini-4-hydrogen": { "name": "Gemini 4 Hydrogen", "vendor": "google", "input": 1.50, "output": 7.50 },
     "gemini-3.8-flash": { "name": "Gemini 3.8 Flash", "vendor": "google", "input": 1.50, "output": 7.50, "promo": { "input": 0.75, "output": 3.75, "until": "2026-12-31" } },
     "gemini-3.1-pro-preview": { "name": "Gemini 3.1 Pro", "vendor": "google", "input": 2.00, "output": 12.00, "long_context": { "threshold": 200000, "input": 4.00, "output": 18.00 } },
     "openai/gpt-oss-120b": { "name": "GPT-OSS 120B", "vendor": "groq", "input": 0.15, "output": 0.60 },
