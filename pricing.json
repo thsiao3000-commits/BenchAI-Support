@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01",
+  "updated_at": "2026-12-09",
   "models": {
     "gpt-6.2-astra": { "name": "GPT-6.2 Astra", "vendor": "openai", "input": 8.00, "output": 40.00, "long_context": { "threshold": 272000, "input": 16.00, "output": 60.00 } },
     "gpt-6-astra": { "name": "GPT-6 Astra", "vendor": "openai", "legacy": true, "note": "2026-11-18 由 GPT-6.2 Astra 取代", "input": 10.00, "output": 50.00, "long_context": { "threshold": 272000, "input": 20.00, "output": 75.00 } },
@@ -24,7 +24,7 @@
     "gemini-4-hydrogen": { "name": "Gemini 4 Hydrogen", "vendor": "google", "input": 1.50, "output": 7.50 },
     "gemini-3.8-flash": { "name": "Gemini 3.8 Flash", "vendor": "google", "input": 1.50, "output": 7.50, "promo": { "input": 0.75, "output": 3.75, "until": "2026-12-31" } },
     "gemini-3.1-pro-preview": { "name": "Gemini 3.1 Pro", "vendor": "google", "legacy": true, "note": "2026-11-19 由 Gemini 4 Neon 取代", "input": 2.00, "output": 12.00, "long_context": { "threshold": 200000, "input": 4.00, "output": 18.00 } },
-    "openai/gpt-oss-120b": { "name": "GPT-OSS 120B", "vendor": "groq", "input": 0.15, "output": 0.60 },
+    "openai/gpt-oss-120b": { "name": "GPT-OSS 120B", "vendor": "groq", "input": 0.33, "output": 0.71 },
     "qwen/qwen3.8-27b": { "name": "Qwen3.8 27B", "vendor": "groq", "input": 0.80, "output": 4.00 },
     "grok-4.7": { "name": "Grok 4.7", "vendor": "xai", "input": 2.00, "output": 6.00, "long_context": { "threshold": 200000, "input": 4.00, "output": 12.00 } },
     "grok-4.5": { "name": "Grok 4.5", "vendor": "xai", "legacy": true, "note": "BenchAI 已改用 Grok 4.7；此價目供其他工具使用", "input": 2.00, "output": 6.00, "long_context": { "threshold": 200000, "input": 4.00, "output": 12.00 } },
