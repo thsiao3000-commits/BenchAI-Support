@@ -1,8 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-12",
   "models": {
-    "gpt-6.2-astra": { "name": "GPT-6.2 Astra", "vendor": "openai", "input": 8.00, "output": 40.00, "long_context": { "threshold": 272000, "input": 16.00, "output": 60.00 } },
+    "gpt-6.3-astra": { "name": "GPT-6.3 Astra", "vendor": "openai", "input": 8.00, "output": 40.00, "long_context": { "threshold": 272000, "input": 16.00, "output": 60.00 } },
+    "gpt-6.2-astra": { "name": "GPT-6.2 Astra", "vendor": "openai", "legacy": true, "note": "2026-12-12 由 GPT-6.3 Astra 取代", "input": 8.00, "output": 40.00, "long_context": { "threshold": 272000, "input": 16.00, "output": 60.00 } },
     "gpt-6-astra": { "name": "GPT-6 Astra", "vendor": "openai", "legacy": true, "note": "2026-11-18 由 GPT-6.2 Astra 取代", "input": 10.00, "output": 50.00, "long_context": { "threshold": 272000, "input": 20.00, "output": 75.00 } },
     "gpt-6-sol": { "name": "GPT-6 Sol", "vendor": "openai", "legacy": true, "note": "2026-09-30 由 GPT-6.1 Sol 取代", "input": 2.00, "output": 10.00, "long_context": { "threshold": 272000, "input": 4.00, "output": 15.00 } },
     "gpt-6.2-sol": { "name": "GPT-6.2 Sol", "vendor": "openai", "input": 2.00, "output": 10.00, "long_context": { "threshold": 272000, "input": 4.00, "output": 15.00 } },
