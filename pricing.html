@@ -103,6 +103,7 @@
                 <li><strong>Output</strong>：模型的回覆。會思考的模型（Claude、GPT-6、Grok、Gemini 等）把思考 tokens 也算在 Output 內，實際費用會高於看得到的文字；「思考深度」設得越深，費用越高。</li>
                 <li><strong>長文加價</strong>：單次請求的輸入超過門檻時，整筆請求改用較高費率。</li>
                 <li><strong>優惠價</strong>：供應商限時折扣，表中直接顯示現行優惠價與結束日。</li>
+                <li><strong>快取</strong>：Google 會自動快取較長的提示（Gemini 4 Carbon、Gemini 4 Neon、Gemini Helium）。讀到快取的輸入按輸入價的 5% 計費；自 2027-01-12 起，達 4,096 tokens 的提示寫入快取時按輸入價的 1.25 倍計費。BenchAI 1.9.10 起的費用估算會計入這兩項；其他供應商的快取折扣不計入，估算值會略高於實際。</li>
                 <li>參考值：一次全模型比較（約 1K tokens 輸入、每個模型回覆 1K tokens）合計約 US$0.25；日常挑 2–3 個模型比較大多落在每次 $0.02–$0.10。</li>
                 <li>價格可能隨供應商調整而變動，請以各官方定價頁為準。App 會每日自動同步這份價目表。</li>
             </ul>
@@ -130,6 +131,11 @@
             });
         }
         function usd(n) { return '$' + Number(n).toFixed(2); }
+        // 快取價可能不足一分錢（例如 $0.075），零頭才顯示到三位
+        function usd3(n) {
+            var cents = Number(n) * 100;
+            return '$' + Number(n).toFixed(Math.abs(cents - Math.round(cents)) < 0.0001 ? 2 : 3);
+        }
         function kTokens(n) { return n >= 1000000 ? (n / 1000000) + 'M' : Math.round(n / 1000) + 'K'; }
         function today() {
             var d = new Date(), p = function (n) { return String(n).padStart(2, '0'); };
@@ -152,6 +158,19 @@
             }
             if (m.long_context) {
                 notes.push('輸入超過 ' + kTokens(m.long_context.threshold) + ' tokens：' + usd(m.long_context.input) + ' / ' + usd(m.long_context.output));
+            }
+            // 快取計費：倍率乘上現行輸入價。與 App 內 PricingService 相同的規則。
+            if (m.cache) {
+                var cache = [];
+                if (typeof m.cache.read === 'number') {
+                    cache.push('讀到快取的輸入 ' + usd3(r.input * m.cache.read));
+                }
+                if (typeof m.cache.write === 'number' && m.cache.write !== 1) {
+                    cache.push((m.cache.write_from ? esc(m.cache.write_from) + ' 起，' : '') +
+                        (m.cache.min_tokens ? '提示達 ' + Number(m.cache.min_tokens).toLocaleString('en-US') + ' tokens 時，' : '') +
+                        '未讀到快取的輸入 ' + usd3(r.input * m.cache.write));
+                }
+                if (cache.length) { notes.push(cache.join('；')); }
             }
             if (m.note) { notes.push(esc(m.note)); }
             var was = function (base, eff) { return eff !== base ? '<span class="was">' + usd(base) + '</span>' : ''; };
